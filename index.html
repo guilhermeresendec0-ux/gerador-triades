@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gerador de Tríades</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .box {
+      background: #222;
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    .result {
+      font-size: 1.3rem;
+      margin: 12px 0;
+    }
+
+    button {
+      font-size: 1.3rem;
+      padding: 15px 30px;
+      background: #00c853;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    button:active {
+      background: #009c40;
+    }
+
+    footer {
+      margin-top: 25px;
+      font-size: 0.9rem;
+      color: #888;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Gerador de Tríades 🎸</h1>
+
+  <div class="box">
+    <div class="result" id="tone">Tom: —</div>
+    <div class="result" id="type">Tipo: —</div>
+    <div class="result" id="strings">Cordas: —</div>
+    <div class="result" id="inv">Inversão: —</div>
+  </div>
+
+  <button onclick="generateTriad()">Gerar nova tríade</button>
+
+  <footer>
+    Funciona offline e no celular 📱
+  </footer>
+
+  <script>
+    const tons = [
+      "C", "C# / Db", "D", "D# / Eb", "E", "F",
+      "F# / Gb", "G", "G# / Ab", "A", "A# / Bb", "B"
+    ];
+
+    const tipos = [
+      "Maior",
+      "Menor",
+      "Aumentada",
+      "Diminuta"
+    ];
+
+    const cordas = [
+      "6–5–4",
+      "5–4–3",
+      "4–3–2",
+      "3–2–1"
+    ];
+
+    const inversoes = [
+      "Fundamental",
+      "1ª inversão",
+      "2ª inversão"
+    ];
+
+    function aleatorio(lista) {
+      return lista[Math.floor(Math.random() * lista.length)];
+    }
+
+    function generateTriad() {
+      document.getElementById("tone").innerText =
+        "Tom: " + aleatorio(tons);
+
+      document.getElementById("type").innerText =
+        "Tipo: " + aleatorio(tipos);
+
+      document.getElementById("strings").innerText =
+        "Cordas: " + aleatorio(cordas);
+
+      document.getElementById("inv").innerText =
+        "Inversão: " + aleatorio(inversoes);
+    }
+  </script>
+
+</body>
+</html>
